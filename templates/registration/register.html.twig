@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Rejestracja{% endblock %}
+
+{% block body %}
+    <h1>Rejestracja</h1>
+
+    <div class="form-errors">
+        {{ form_errors(registrationForm) }}
+        {{ form_errors(registrationForm.login) }}
+        {{ form_errors(registrationForm.plainPassword.first) }}
+        {{ form_errors(registrationForm.plainPassword.second) }}
+    </div>
+
+    {{ form_start(registrationForm) }}
+    {{ form_row(registrationForm.login, { errors: false }) }}
+    <div data-controller="password-toggle">
+        {{ form_row(registrationForm.plainPassword.first, { errors: false, attr: { 'data-password-toggle-target': 'input' } }) }}
+        <button type="button" data-action="password-toggle#toggle" data-password-toggle-target="button">Pokaż</button>
+    </div>
+    <div data-controller="password-toggle">
+        {{ form_row(registrationForm.plainPassword.second, { errors: false, attr: { 'data-password-toggle-target': 'input' } }) }}
+        <button type="button" data-action="password-toggle#toggle" data-password-toggle-target="button">Pokaż</button>
+    </div>
+
+
+
+        <button type="submit" class="btn">Zarejestruj się</button>
+    {{ form_end(registrationForm) }}
+{% endblock %}
