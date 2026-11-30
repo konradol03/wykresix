@@ -1,0 +1,15 @@
+<header class="border-bottom">
+    <div class="container d-flex align-items-center py-3">
+        <strong>Wykresix</strong>
+        {% if app.user %}
+            <a class="btn btn-white ms-4" href="{{ path('app_category_index') }}">Strona główna</a>
+            <form class="ms-auto" method="post" action="{{ path('app_logout') }}">
+                <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('logout') }}">
+                <button class="btn btn-white" type="submit">Wyloguj</button>
+            </form>
+        {% else %}
+            <a class="btn btn-white ms-auto me-2" href="{{ path('app_login') }}">Logowanie</a>
+            <a class="btn btn-orange" href="{{ path('app_register') }}">Rejestracja</a>
+        {% endif %}
+    </div>
+</header>
