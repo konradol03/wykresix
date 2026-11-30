@@ -5,6 +5,12 @@
 {% block body %}
     <h1>Logowanie</h1>
 
+    <div class="form-errors">
+        {% if error %}
+            Nieprawidłowy login lub hasło
+        {% endif %}
+    </div>
+
     <form method="post">
         <label for="username">Login</label>
         <input type="text" value="{{ last_username }}" name="_username" id="username" autocomplete="username" required autofocus>
