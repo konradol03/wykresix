@@ -5,9 +5,11 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use App\Repository\CategoryRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[ORM\Entity(repositoryClass: CategoryRepository::class)]
 #[ORM\UniqueConstraint(name: "UNIQ_USER_CATEGORY_NAME", columns: ["user_id", "name"])]
+#[UniqueEntity(fields: ['user', 'name'], message: 'Masz już zmienną o tej nazwie')]
 class Category
 {
     #[ORM\Id]

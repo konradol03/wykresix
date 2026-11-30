@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Moje zmienne{% endblock %}
+
+{% block body %}
+    <h1>Moje zmienne</h1>
+
+    <a href="{{ path('app_category_new') }}" class="btn">Dodaj zmienną</a>
+
+    {% if categories is empty %}
+        <p>Nie masz jeszcze żadnych zmiennych</p>
+    {% else %}
+        <div class="category-list">
+            {% for category in categories %}
+                <div class="category-item">
+                    <div class="chart-placeholder">Wykres</div>
+                    <h2>{{ category.name }}</h2>
+                    <a href="{{ path('app_category_edit', {'id': category.id}) }}" class="btn">Edytuj</a>
+                    <button type="button" class="btn" disabled>Raport</button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+{% endblock %}
