@@ -32,8 +32,7 @@ class RegistrationController extends AbstractController
             $entityManager->flush();
 
             // automatycznie logowanie
-            // MOŻNA TO ODKOMENTOWAĆ DOPIERO, JAK JUŻ BĘDZIEMY MIELI ZROBIONE LOGOWANIE
-            //$security->login($user);
+            $security->login($user);
 
             // do anything else you need here, like send an email
 

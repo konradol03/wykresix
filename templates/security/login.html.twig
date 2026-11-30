@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Logowanie{% endblock %}
+
+{% block body %}
+    <h1>Logowanie</h1>
+
+    <form method="post">
+        <label for="username">Login</label>
+        <input type="text" value="{{ last_username }}" name="_username" id="username" autocomplete="username" required autofocus>
+        <div data-controller="password-toggle">
+            <label for="password">Hasło</label>
+            <input type="password" name="_password" id="password" autocomplete="current-password" data-password-toggle-target="input" required>
+            <button type="button" data-action="password-toggle#toggle" data-password-toggle-target="button">Pokaż</button>
+        </div>
+        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+        <button type="submit" class="btn">Zaloguj się</button>
+    </form>
+
+    <p>Nie masz konta?
+        <a href="{{ path('app_register') }}">Zarejestruj się</a>
+    </p>
+{% endblock %}
