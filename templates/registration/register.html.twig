@@ -15,13 +15,13 @@
 
     {{ form_start(registrationForm) }}
     {{ form_row(registrationForm.login, { errors: false }) }}
-    <div data-controller="password-toggle">
-        {{ form_row(registrationForm.plainPassword.first, { errors: false, attr: { 'data-password-toggle-target': 'input' } }) }}
-        <button type="button" class="btn btn-sm btn-white mb-3" data-action="password-toggle#toggle" data-password-toggle-target="button">Pokaż</button>
+    <div class="d-flex align-items-end" data-controller="password-toggle">
+        {{ form_row(registrationForm.plainPassword.first, { errors: false, attr: { 'data-password-toggle-target': 'input' }, row_attr : {'class': 'flex-grow-1 me-2 mb-3'} }) }}
+        <button type="button" class="btn btn-white mb-3" data-action="password-toggle#toggle" data-password-toggle-target="button">Pokaż</button>
     </div>
-    <div data-controller="password-toggle">
-        {{ form_row(registrationForm.plainPassword.second, { errors: false, attr: { 'data-password-toggle-target': 'input' } }) }}
-        <button type="button" class="btn btn-sm btn-white mb-3" data-action="password-toggle#toggle" data-password-toggle-target="button">Pokaż</button>
+    <div class="d-flex align-items-end" data-controller="password-toggle">
+        {{ form_row(registrationForm.plainPassword.second, { errors: false, attr: { 'data-password-toggle-target': 'input' }, row_attr : {'class': 'flex-grow-1 me-2 mb-3'} }) }}
+        <button type="button" class="btn btn-white mb-3" data-action="password-toggle#toggle" data-password-toggle-target="button">Pokaż</button>
     </div>
     <button type="submit" class="btn btn-orange w-100">Zarejestruj się</button>
     {{ form_end(registrationForm) }}

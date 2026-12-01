@@ -33,6 +33,10 @@ header {
     border: 1px solid #ff8c2b;
 }
 
+.btn-add {
+    border-radius: 30px;
+}
+
 .search {
     padding: 6px 10px;
     border: 1px solid #cccccc;
