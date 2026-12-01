@@ -1,29 +1,32 @@
-{% extends 'base.html.twig' %}
-
+{% extends 'layout.html.twig' %}
 {% block title %}Logowanie{% endblock %}
 
-{% block body %}
+{% block content %}
     <h1>Logowanie</h1>
 
     <div class="form-errors">
         {% if error %}
-            Nieprawidłowy login lub hasło
+            <div class="alert alert-danger">Nieprawidłowy login lub hasło</div>
         {% endif %}
     </div>
 
     <form method="post">
-        <label for="username">Login</label>
-        <input type="text" value="{{ last_username }}" name="_username" id="username" autocomplete="username" required autofocus>
-        <div data-controller="password-toggle">
-            <label for="password">Hasło</label>
-            <input type="password" name="_password" id="password" autocomplete="current-password" data-password-toggle-target="input" required>
-            <button type="button" data-action="password-toggle#toggle" data-password-toggle-target="button">Pokaż</button>
+        <div class="mb-3">
+            <label class="form-label"  for="username">Login</label>
+            <input class="form-control" type="text" value="{{ last_username }}" name="_username" id="username" autocomplete="username" required autofocus>
+        </div>
+        <div class="mb-3" data-controller="password-toggle">
+            <label class="form-label" for="password">Hasło</label>
+            <div class="d-flex">
+                <input class="form-control me-2" type="password" name="_password" id="password" autocomplete="current-password" data-password-toggle-target="input" required>
+                <button type="button" class="btn btn-white" data-action="password-toggle#toggle" data-password-toggle-target="button">Pokaż</button>
+            </div>
         </div>
         <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
-        <button type="submit" class="btn">Zaloguj się</button>
+        <button type="submit" class="btn btn-orange w-100">Zaloguj się</button>
     </form>
 
-    <p>Nie masz konta?
+    <p class="mt-3">Nie masz konta?
         <a href="{{ path('app_register') }}">Zarejestruj się</a>
     </p>
 {% endblock %}

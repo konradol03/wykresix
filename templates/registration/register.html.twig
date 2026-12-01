@@ -1,30 +1,28 @@
-{% extends 'base.html.twig' %}
-
+{% extends 'layout.html.twig' %}
 {% block title %}Rejestracja{% endblock %}
 
-{% block body %}
+{% block content %}
     <h1>Rejestracja</h1>
 
-    <div class="form-errors">
-        {{ form_errors(registrationForm) }}
-        {{ form_errors(registrationForm.login) }}
-        {{ form_errors(registrationForm.plainPassword.first) }}
-        {{ form_errors(registrationForm.plainPassword.second) }}
-    </div>
+    {% if not registrationForm.vars.valid %}
+        <div class="form-errors alert alert-danger">
+            {{ form_errors(registrationForm) }}
+            {{ form_errors(registrationForm.login) }}
+            {{ form_errors(registrationForm.plainPassword.first) }}
+            {{ form_errors(registrationForm.plainPassword.second) }}
+        </div>
+    {% endif %}
 
     {{ form_start(registrationForm) }}
     {{ form_row(registrationForm.login, { errors: false }) }}
-    <div data-controller="password-toggle">
-        {{ form_row(registrationForm.plainPassword.first, { errors: false, attr: { 'data-password-toggle-target': 'input' } }) }}
-        <button type="button" data-action="password-toggle#toggle" data-password-toggle-target="button">Pokaż</button>
+    <div class="d-flex align-items-end" data-controller="password-toggle">
+        {{ form_row(registrationForm.plainPassword.first, { errors: false, attr: { 'data-password-toggle-target': 'input' }, row_attr : {'class': 'flex-grow-1 me-2 mb-3'} }) }}
+        <button type="button" class="btn btn-white mb-3" data-action="password-toggle#toggle" data-password-toggle-target="button">Pokaż</button>
     </div>
-    <div data-controller="password-toggle">
-        {{ form_row(registrationForm.plainPassword.second, { errors: false, attr: { 'data-password-toggle-target': 'input' } }) }}
-        <button type="button" data-action="password-toggle#toggle" data-password-toggle-target="button">Pokaż</button>
+    <div class="d-flex align-items-end" data-controller="password-toggle">
+        {{ form_row(registrationForm.plainPassword.second, { errors: false, attr: { 'data-password-toggle-target': 'input' }, row_attr : {'class': 'flex-grow-1 me-2 mb-3'} }) }}
+        <button type="button" class="btn btn-white mb-3" data-action="password-toggle#toggle" data-password-toggle-target="button">Pokaż</button>
     </div>
-
-
-
-        <button type="submit" class="btn">Zarejestruj się</button>
+    <button type="submit" class="btn btn-orange w-100">Zarejestruj się</button>
     {{ form_end(registrationForm) }}
 {% endblock %}
