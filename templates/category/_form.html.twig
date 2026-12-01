@@ -1,5 +1,5 @@
 {{ form_start(form) }}
     {{ form_widget(form) }}
-    <a href="{{ path('app_category_index') }}" class="btn">Anuluj</a>
-    <button class="btn">{{ button_label|default('Zatwierdź') }}</button>
+<a href="{{ path('app_category_index') }}" class="btn btn-white">Anuluj</a>
+<button class="btn btn-orange">{{ button_label|default('Zatwierdź') }}</button>
 {{ form_end(form) }}

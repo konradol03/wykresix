@@ -5,18 +5,20 @@
 {% block content %}
     <h1>Moje zmienne</h1>
 
-    <a href="{{ path('app_category_new') }}" class="btn">Dodaj zmienną</a>
+    <a href="{{ path('app_category_new') }}" class="btn btn-orange mb-3">Dodaj zmienną</a>
 
     {% if categories is empty %}
         <p>Nie masz jeszcze żadnych zmiennych</p>
     {% else %}
-        <div class="category-list">
+        <div class="category-list row g-3">
             {% for category in categories %}
-                <div class="category-item">
+                <div class="category-item col-6">
                     <div class="chart-placeholder">Wykres</div>
-                    <h2>{{ category.name }}</h2>
-                    <a href="{{ path('app_category_edit', {'id': category.id}) }}" class="btn">Edytuj</a>
-                    <button type="button" class="btn" disabled>Raport</button>
+                    <h2 class="h6 fw-bold mt-2 text-break">{{ category.name }}</h2>
+                    <div class="d-flex">
+                        <a href="{{ path('app_category_edit', {'id': category.id}) }}" class="btn btn-sm btn-white w-50 me-2">Edytuj</a>
+                        <button type="button" class="btn btn-sm btn-white w-50" disabled>Raport</button>
+                    </div>
                 </div>
             {% endfor %}
         </div>

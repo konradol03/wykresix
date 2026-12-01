@@ -42,3 +42,11 @@ header {
 footer {
     background-color: white;
 }
+
+.chart-placeholder {
+    height: 120px;
+    padding-top: 50px;
+    background-color: #fff1e4;
+    border-radius: 6px;
+    text-align: center;
+}
