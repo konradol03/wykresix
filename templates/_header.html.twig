@@ -1,7 +1,6 @@
 <header class="border-bottom">
     <div class="container py-3">
         {% if app.user %}
-
             <form class="text-end" method="post" action="{{ path('app_logout') }}">
                 <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('logout') }}">
                 <button class="btn btn-white" type="submit">Wyloguj</button>
@@ -18,6 +17,10 @@
                 <div class="col"><button class="btn btn-sm btn-white w-100 px-0">Ustawienia</button></div>
             </div>
         {% else %}
+        <div class="text-end">
+            <span class="btn btn-white invisible">Wyloguj</span>
+        </div>
+        <div class="text-center mb-3">
             <div class="text-center mb-3">
                 <strong>Wykresix</strong>
             </div>
