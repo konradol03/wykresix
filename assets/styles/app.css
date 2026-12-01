@@ -12,10 +12,6 @@ header {
     background-color: white;
 }
 
-.container {
-    width: 960px;
-}
-
 .btn-orange {
     background-color: #ff8c2b;
     color: #222222;
@@ -35,4 +31,14 @@ header {
 .btn-white:hover {
     background-color: #fff1e4;
     border: 1px solid #ff8c2b;
+}
+
+.search {
+    padding: 6px 10px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+}
+
+footer {
+    background-color: white;
 }

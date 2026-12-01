@@ -1,15 +1,31 @@
 <header class="border-bottom">
-    <div class="container d-flex align-items-center py-3">
-        <strong>Wykresix</strong>
+    <div class="container py-3">
         {% if app.user %}
-            <a class="btn btn-white ms-4" href="{{ path('app_category_index') }}">Strona główna</a>
-            <form class="ms-auto" method="post" action="{{ path('app_logout') }}">
+
+            <form class="text-end" method="post" action="{{ path('app_logout') }}">
                 <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('logout') }}">
                 <button class="btn btn-white" type="submit">Wyloguj</button>
             </form>
+            <div class="text-center mb-3">
+                <strong>Wykresix</strong>
+            </div>
+            <div class="search mb-2">🔍 Szukaj</div>
+            <div class="row g-2">
+                {% if app.current_route != 'app_category_index' %}
+                    <div class="col"><a class="btn btn-sm btn-white w-100 px-0" href="{{ path('app_category_index') }}">Strona główna</a></div>
+                {% endif %}
+                <div class="col"><button class="btn btn-sm btn-white w-100 px-0">Kalendarz</button></div>
+                <div class="col"><button class="btn btn-sm btn-white w-100 px-0">Ustawienia</button></div>
+            </div>
         {% else %}
-            <a class="btn btn-white ms-auto me-2" href="{{ path('app_login') }}">Logowanie</a>
-            <a class="btn btn-orange" href="{{ path('app_register') }}">Rejestracja</a>
+            <div class="text-center mb-3">
+                <strong>Wykresix</strong>
+            </div>
+            <div class="row g-2">
+                <div class="col-6"><a class="btn btn-white w-100" href="{{ path('app_login') }}">Logowanie</a></div>
+                <div class="col-6"><a class="btn btn-orange w-100" href="{{ path('app_register') }}">Rejestracja</a></div>
+            </div>
+            <button class="btn btn-sm btn-white w-100 mt-2">Ustawienia</button>
         {% endif %}
     </div>
 </header>
