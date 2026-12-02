@@ -54,3 +54,19 @@ footer {
     border-radius: 6px;
     text-align: center;
 }
+.feature-dialog {
+    position: fixed;
+    top: 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 480px;
+    box-sizing: border-box;
+    border: none;
+    padding: 60px 12px 12px;
+    background-color: white;
+    color: #333333;
+}
+
+.feature-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.85);
+}

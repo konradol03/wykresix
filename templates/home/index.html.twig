@@ -1,0 +1,53 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Wykresix - Strona główna{% endblock %}
+
+{% block content %}
+    <div class="col-12 col-lg-8 col-xl-7 mx-auto">
+        <section class="mb-4">
+            <h1 class="h3">O nas</h1>
+            <p>Wykresix to aplikacja umożliwiająca śledzenie wyników sportowych, analizowanie postępów oraz budowanie regularności w wykonywaniu pomiarów.</p>
+        </section>
+        <section data-controller="home-features">
+            <h2 class="h4 mb-3">Funkcje</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-3">
+                <div class="col">
+                    <button type="button" class="btn text-start w-100 p-0" data-action="home-features#open" data-home-features-title-param="Pomiary" data-home-features-description-param="Twórz własne zmienne, określaj ich jednostki oraz zapisuj wyniki pomiarów w kolejnych dniach.">
+                        <strong class="d-block">Pomiary</strong>
+                        <span>Zapisuj swoje wyniki.</span>
+                    </button>
+                </div>
+                <div class="col">
+                    <button type="button" class="btn text-start w-100 p-0" data-action="home-features#open" data-home-features-title-param="Wykresy" data-home-features-description-param="Wyświetlaj zapisane wyniki na wykresach i analizuj zmiany wartości swoich pomiarów w czasie.">
+                        <strong class="d-block">Wykresy</strong>
+                        <span>Analizuj postępy.</span>
+                    </button>
+                </div>
+                <div class="col">
+                    <button type="button" class="btn text-start w-100 p-0" data-action="home-features#open" data-home-features-title-param="Cele" data-home-features-description-param="Ustalaj wartości docelowe dla swoich zmiennych i monitoruj procentowy postęp w realizacji wyznaczonych celów.">
+                        <strong class="d-block">Cele</strong>
+                        <span>Wyznaczaj własne cele.</span>
+                    </button>
+                </div>
+
+                <div class="col">
+                    <button type="button" class="btn text-start w-100 p-0" data-action="home-features#open" data-home-features-title-param="Kalendarz" data-home-features-description-param="Przeglądaj swoją aktywność w kalendarzu oraz kontroluj regularność wykonywania pomiarów poszczególnych zmiennych.">
+                        <strong class="d-block">Kalendarz</strong>
+                        <span>Kontroluj regularność.</span>
+                    </button>
+                </div>
+                <div class="col">
+                    <button type="button" class="btn text-start w-100 p-0" data-action="home-features#open" data-home-features-title-param="Raporty" data-home-features-description-param="Generuj raporty zawierające wyniki pomiarów z wybranego okresu i pobieraj je w formacie PDF lub CSV.">
+                        <strong class="d-block">Raporty</strong>
+                        <span>Eksportuj swoje wyniki.</span>
+                    </button>
+                </div>
+            </div>
+            <dialog class="feature-dialog" data-home-features-target="dialog" aria-labelledby="feature-title">
+                <h2 id="feature-title" class="h4" data-home-features-target="title"></h2>
+                <p data-home-features-target="description"></p>
+                <button type="button" class="btn btn-white w-100 mt-5" data-action="home-features#close">OK</button>
+            </dialog>
+        </section>
+    </div>
+{% endblock %}

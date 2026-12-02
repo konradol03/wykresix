@@ -19,9 +19,10 @@
         <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
         {% endif %}
     </head>
-    <body class="d-flex flex-column min-vh-100">
+    <body class="d-flex flex-column min-vh-100" data-controller="cookie-consent">
     {{ include('_header.html.twig') }}
     {% block body %}{% endblock %}
     {{ include('_footer.html.twig') }}
+    {{ include('_cookie_banner.html.twig') }}
     </body>
 </html>

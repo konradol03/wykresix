@@ -3,7 +3,7 @@
 namespace App\Form;
 
 use App\Entity\Category;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Positive;
 use Symfony\Component\Form\AbstractType;
@@ -19,6 +19,7 @@ class CategoryType extends AbstractType
                 'label' => 'Nazwa',
                 'constraints' => [
                     new NotBlank(message: 'Podaj nazwę'),
+                    new Length(max: 255, maxMessage: 'Nazwa nie może przekraczać {{ limit }} znaków',),
                 ],
             ])
             ->add('unit', null, [
