@@ -70,3 +70,10 @@ footer {
 .feature-dialog::backdrop {
     background-color: rgba(0, 0, 0, 0.85);
 }
+.feature-icon {
+    font-size: 32px;
+    color: #ff8c2b;
+    width: 40px;
+    flex-shrink: 0;
+    text-align: center;
+}
