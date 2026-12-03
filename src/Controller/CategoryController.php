@@ -3,6 +3,8 @@
 namespace App\Controller;
 
 use App\Entity\Category;
+use App\Entity\Measurement;
+use App\Form\MeasurementType;
 use App\Form\CategoryType;
 use App\Repository\CategoryRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -44,15 +46,34 @@ final class CategoryController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_category_show', methods: ['GET'])]
-    public function show(Category $category): Response
+    #[Route('/{id}', name: 'app_category_show', methods: ['GET', 'POST'])]
+    public function show(Request $request, Category $category, EntityManagerInterface $entityManager): Response
     {
         if ($category->getUser() !== $this->getUser()) {
             return $this->redirectToRoute('app_category_index');
         }
 
+        $measurement = new Measurement();
+        $measurement->setCategory($category);
+        $form = $this->createForm(MeasurementType::class, $measurement);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($measurement);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_category_show', ['id' => $category->getId()], Response::HTTP_SEE_OTHER);
+        }
+
+        $measurements = $category->getMeasurements()->toArray();
+        usort($measurements, function($a, $b) {
+            return $b->getDate() <=> $a->getDate();
+        });
+
         return $this->render('category/show.html.twig', [
             'category' => $category,
+            'measurements' => $measurements,
+            'form' => $form,
         ]);
     }
 
