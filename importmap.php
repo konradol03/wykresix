@@ -29,4 +29,25 @@ return [
         'version' => '5.3.9',
         'type' => 'css',
     ],
+    'chart.js/auto' => [
+        'version' => '4.6.3',
+    ],
+    '@kurkle/color' => [
+        'version' => '0.6.6',
+    ],
+    'chartjs-adapter-date-fns' => [
+        'version' => '3.0.0',
+    ],
+    'chart.js' => [
+        'version' => '4.6.3',
+    ],
+    'date-fns' => [
+        'version' => '2.29.3',
+    ],
+    'chartjs-plugin-zoom' => [
+        'version' => '3.0.2',
+    ],
+    'chart.js/helpers' => [
+        'version' => '4.6.2',
+    ],
 ];

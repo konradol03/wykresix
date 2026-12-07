@@ -26,8 +26,32 @@
     </div>
     <button class="btn btn-white w-100 mb-3" disabled>Dodaj cel</button>
 
-    <div class="chart-placeholder mb-3">Wykres</div>
+    <div class="mb-3" data-controller="chart" data-chart-data-value="{{ chartData|json_encode|e('html_attr') }}" data-chart-name-value="{{ category.name }}"
+         data-chart-unit-value="{{ category.unit }}">
+        <div class="d-flex justify-content-center gap-2 mb-2">
+            <button type="button" class="btn btn-sm btn-white" data-action="chart#zoomIn" aria-label="Powiększ wykres" {% if chartData is empty %}disabled{% endif %}>
+                <i class="bi bi-zoom-in"></i>
+            </button>
 
+            <button type="button" class="btn btn-sm btn-white" data-action="chart#zoomOut" aria-label="Oddal wykres" {% if chartData is empty %}disabled{% endif %}>
+                <i class="bi bi-zoom-out"></i>
+            </button>
+        </div>
+        <div class="chart-container">
+            <canvas data-chart-target="canvas"></canvas>
+            {% if chartData is empty %}
+                <div class="position-absolute top-50 start-50 translate-middle fw-bold pe-none">Brak danych</div>
+            {% endif %}
+        </div>
+        <div class="d-flex justify-content-center gap-2 mt-2">
+            <button type="button" class="btn btn-sm btn-white" data-action="chart#panLeft" aria-label="Przesuń w lewo" {% if chartData is empty %}disabled{% endif %}>
+                <i class="bi bi-arrow-left"></i>
+            </button>
+            <button type="button" class="btn btn-sm btn-white" data-action="chart#panRight" aria-label="Przesuń w prawo" {% if chartData is empty %}disabled{% endif %}>
+                <i class="bi bi-arrow-right"></i>
+            </button>
+        </div>
+    </div>
     <h2>Obserwacje</h2>
 
     {{ form_start(form) }}

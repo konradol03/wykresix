@@ -18,7 +18,16 @@
         <div class="category-list row g-3">
             {% for category in categories %}
                 <div class="category-item col-6">
-                    <a href="{{ path('app_category_show', {'id': category.id}) }}" class="chart-placeholder d-block">Wykres</a>
+                    <a href="{{ path('app_category_show', {'id': category.id}) }}" class="d-block text-decoration-none text-dark">
+                        <div class="chart-preview" data-controller="chart" data-chart-preview-value="true" data-chart-data-value="{{ chartsData[category.id]|json_encode|e('html_attr') }}"
+                             data-chart-name-value="{{ category.name }}"
+                             data-chart-unit-value="{{ category.unit }}">
+                            <canvas data-chart-target="canvas"></canvas>
+                            {% if chartsData[category.id] is empty %}
+                                <div class="position-absolute top-50 start-50 translate-middle small text-nowrap">Brak danych</div>
+                            {% endif %}
+                        </div>
+                    </a>
                     <h2 class="h6 fw-bold mt-2 text-break">{{ category.name }}</h2>
                     <div class="d-flex">
                         <a href="{{ path('app_category_edit', {'id': category.id}) }}" class="btn btn-sm btn-white w-50 me-2">Edytuj</a>

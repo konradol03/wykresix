@@ -19,9 +19,24 @@ final class CategoryController extends AbstractController
     #[Route(name: 'app_category_index', methods: ['GET'])]
     public function index(CategoryRepository $categoryRepository): Response
     {
+        $categories = $categoryRepository->findBy([
+            'user' => $this->getUser()
+        ]);
+        $chartsData = [];
+        foreach ($categories as $category) {
+            $measurements = $category->getMeasurements()->toArray();
+            usort($measurements, function ($a, $b) {
+                return $a->getDate() <=> $b->getDate();
+            });
+            $chartData = [];
+            foreach ($measurements as $measurement) {
+                $chartData[] = ['x' => $measurement->getDate()->format('Y-m-d'), 'y' => $measurement->getValue(),];
+            }
+            $chartsData[$category->getId()] = $chartData;
+        }
         return $this->render('category/index.html.twig', [
-            'categories' => $categoryRepository->findBy(['user' => $this->getUser()]),
-
+            'categories' => $categories,
+            'chartsData' => $chartsData,
         ]);
     }
 
@@ -69,11 +84,19 @@ final class CategoryController extends AbstractController
         usort($measurements, function($a, $b) {
             return $b->getDate() <=> $a->getDate();
         });
+        $chartData = [];
+        foreach (array_reverse($measurements) as $measurement) {
+            $chartData[] = [
+                'x' => $measurement->getDate()->format('Y-m-d'),
+                'y' => $measurement->getValue(),
+            ];
+        }
 
         return $this->render('category/show.html.twig', [
             'category' => $category,
             'measurements' => $measurements,
             'form' => $form,
+            'chartData' => $chartData,
         ]);
     }
 
