@@ -6,7 +6,9 @@ use App\Entity\Category;
 use App\Entity\Measurement;
 use App\Form\MeasurementType;
 use App\Form\CategoryType;
+use App\Form\MeasurementFilterType;
 use App\Repository\CategoryRepository;
+use App\Repository\MeasurementRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -84,7 +86,7 @@ final class CategoryController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_category_show', methods: ['GET', 'POST'])]
-    public function show(Request $request, Category $category, EntityManagerInterface $entityManager): Response
+    public function show(Request $request, Category $category, EntityManagerInterface $entityManager, MeasurementRepository $measurementRepository): Response
     {
         if ($category->getUser() !== $this->getUser()) {
             return $this->redirectToRoute('app_category_index');
@@ -92,8 +94,11 @@ final class CategoryController extends AbstractController
 
         $measurement = new Measurement();
         $measurement->setCategory($category);
+
         $form = $this->createForm(MeasurementType::class, $measurement);
         $form->handleRequest($request);
+        $filterForm = $this->createForm(MeasurementFilterType::class);
+        $filterForm->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($measurement);
@@ -106,6 +111,18 @@ final class CategoryController extends AbstractController
         usort($measurements, function($a, $b) {
             return $b->getDate() <=> $a->getDate();
         });
+
+        if ($filterForm->isSubmitted() && $filterForm->isValid()) {
+            $from = $filterForm->get('from')->getData();
+            $to = $filterForm->get('to')->getData();
+            if ($from > $to) {
+                $this->addFlash('error', 'Data początkowa nie może być późniejsza niż data koncowa');
+            } else {
+                $measurements = $measurementRepository->findByDates($category, $from, $to);
+            }
+
+        }
+
         $chartData = [];
         foreach (array_reverse($measurements) as $measurement) {
             $chartData[] = [
@@ -125,6 +142,7 @@ final class CategoryController extends AbstractController
             'chartData' => $chartData,
             'currentStreak' => $currentStreak,
             'longestStreak' => $longestStreak,
+            'filterForm' => $filterForm,
         ]);
     }
 
