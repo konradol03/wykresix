@@ -13,7 +13,13 @@
                 {% if app.current_route != 'app_category_index' %}
                     <div class="col"><a class="btn btn-sm btn-white w-100 px-0" href="{{ path('app_category_index') }}">Strona główna</a></div>
                 {% endif %}
-                <div class="col"><button class="btn btn-sm btn-white w-100 px-0">Kalendarz</button></div>
+                <div class="col">
+                    {% if app.current_route != 'app_calendar' %}
+                        <a class="btn btn-sm btn-white w-100 px-0" href="{{ path('app_calendar') }}">Kalendarz</a>
+                    {% else %}
+                        <button class="btn btn-sm btn-white w-100 px-0" disabled>Kalendarz</button>
+                    {% endif %}
+                </div>
                 <div class="col"><button class="btn btn-sm btn-white w-100 px-0">Ustawienia</button></div>
             </div>
         {% else %}

@@ -25,20 +25,42 @@ final class CategoryController extends AbstractController
             'user' => $this->getUser()
         ]);
         $chartsData = [];
+        $chartsToUpdate = [];
+        $today = new \DateTimeImmutable('today');
+        $todayKey = $today->format('Y-m-d');
         foreach ($categories as $category) {
             $measurements = $category->getMeasurements()->toArray();
             usort($measurements, function ($a, $b) {
                 return $a->getDate() <=> $b->getDate();
             });
             $chartData = [];
+            $hasTodayEntry = false;
             foreach ($measurements as $measurement) {
                 $chartData[] = ['x' => $measurement->getDate()->format('Y-m-d'), 'y' => $measurement->getValue(),];
+                if ($measurement->getDate()->format('Y-m-d') === $todayKey) {
+                    $hasTodayEntry = true;
+                }
             }
             $chartsData[$category->getId()] = $chartData;
+            $latestMeasurement = $measurements === [] ? null : $measurements[count($measurements) - 1];
+            $isDeadlineReached = false;
+            if ($latestMeasurement !== null) {
+                $deadline = $latestMeasurement->getDate()->modify(
+                    '+' . $category->getFrequencyDays() . ' days',
+                );
+                $isDeadlineReached = $deadline <= $today;
+            }
+            if ($isDeadlineReached && !$hasTodayEntry) {
+                $chartsToUpdate[] = [
+                    'id' => $category->getId(),
+                    'name' => $category->getName(),
+                ];
+            }
         }
         return $this->render('category/index.html.twig', [
             'categories' => $categories,
             'chartsData' => $chartsData,
+            'chartsToUpdate' => $chartsToUpdate,
         ]);
     }
 
@@ -108,12 +130,18 @@ final class CategoryController extends AbstractController
                 'y' => $measurement->getValue(),
             ];
         }
+        [$currentStreak, $longestStreak] = $this->calculateStreaks(
+            $measurements,
+            $category->getFrequencyDays(),
+        );
 
         return $this->render('category/show.html.twig', [
             'category' => $category,
             'measurements' => $measurements,
             'form' => $form,
             'chartData' => $chartData,
+            'currentStreak' => $currentStreak,
+            'longestStreak' => $longestStreak,
             'filterForm' => $filterForm,
         ]);
     }
@@ -153,5 +181,48 @@ final class CategoryController extends AbstractController
         }
 
         return $this->redirectToRoute('app_category_index', [], Response::HTTP_SEE_OTHER);
+    }
+
+    /**
+     * @param Measurement[] $measurements
+     * @return array{0: int, 1: int}
+     */
+    private function calculateStreaks(array $measurements, int $frequencyDays): array
+    {
+        if ($measurements === []) {
+            return [0, 0];
+        }
+
+        $dates = [];
+        foreach ($measurements as $measurement) {
+            $dates[$measurement->getDate()->format('Y-m-d')] = $measurement->getDate();
+        }
+        ksort($dates);
+        $uniqueDates = array_values($dates);
+
+        $longestStreak = 1;
+        $runningStreak = 1;
+
+        for ($i = 1, $count = count($uniqueDates); $i < $count; ++$i) {
+            $difference = $uniqueDates[$i - 1]->diff($uniqueDates[$i])->days;
+            if ($difference <= $frequencyDays) {
+                ++$runningStreak;
+            } else {
+                $runningStreak = 1;
+            }
+
+            $longestStreak = max($longestStreak, $runningStreak);
+        }
+
+        $today = new \DateTimeImmutable('today');
+        $latestDate = $uniqueDates[count($uniqueDates) - 1];
+        $daysSinceLatest = $latestDate->diff($today)->days;
+
+        $currentStreak = 0;
+        if ($daysSinceLatest <= $frequencyDays) {
+            $currentStreak = $runningStreak;
+        }
+
+        return [$currentStreak, $longestStreak];
     }
 }

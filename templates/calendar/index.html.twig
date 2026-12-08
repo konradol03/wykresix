@@ -1,0 +1,70 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Kalendarz aktywności{% endblock %}
+
+{% block content %}
+    <h1 class="h3 mb-4">Kalendarz aktywności</h1>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                <a class="btn btn-sm btn-white" href="{{ path('app_calendar', {'year': previousYear|date('Y'), 'month': previousYear|date('n')}) }}" aria-label="Poprzedni rok">
+                    <i class="bi bi-chevron-double-left"></i>
+                </a>
+                <a class="btn btn-sm btn-white" href="{{ path('app_calendar', {'year': previousMonth|date('Y'), 'month': previousMonth|date('n')}) }}" aria-label="Poprzedni miesiąc">
+                    <i class="bi bi-chevron-left"></i>
+                </a>
+                <strong class="text-center">{{ monthName }} {{ year }}</strong>
+                <a class="btn btn-sm btn-white" href="{{ path('app_calendar') }}">Dzisiaj</a>
+                <a class="btn btn-sm btn-white" href="{{ path('app_calendar', {'year': nextMonth|date('Y'), 'month': nextMonth|date('n')}) }}" aria-label="Następny miesiąc">
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+                <a class="btn btn-sm btn-white" href="{{ path('app_calendar', {'year': nextYear|date('Y'), 'month': nextYear|date('n')}) }}" aria-label="Następny rok">
+                    <i class="bi bi-chevron-double-right"></i>
+                </a>
+            </div>
+
+            <div class="d-flex justify-content-between small text-muted mb-2">
+                {% for weekday in ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'] %}
+                    <span class="text-center" style="width: 14.28%;">{{ weekday }}</span>
+                {% endfor %}
+            </div>
+            <div>
+                <div class="monthly-calendar">
+                    {% for week in weeks %}
+                        {% for day in week %}
+                            {% set level = 0 %}
+                            {% if day.count == 1 %}
+                                {% set level = 1 %}
+                            {% elseif day.count == 2 %}
+                                {% set level = 2 %}
+                            {% elseif day.count == 3 or day.count == 4 %}
+                                {% set level = 3 %}
+                            {% elseif day.count >= 5 %}
+                                {% set level = 4 %}
+                            {% endif %}
+
+                            <span
+                                class="monthly-calendar-day {% if level > 0 %}level-{{ level }}{% endif %} {% if day.isFuture %}future{% endif %} {% if day.isOutsideMonth %}outside-month{% endif %}"
+                                title="{{ day.label }}: {% if day.count == 0 %}brak obserwacji{% else %}{{ day.count }} {{ day.count == 1 ? 'obserwacja' : 'obserwacji' }}{% endif %}"
+                                aria-label="{{ day.label }}: {{ day.count }} obserwacji"
+                            >
+                                {% if not day.isOutsideMonth %}{{ day.date|date('j') }}{% endif %}
+                            </span>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end align-items-center gap-1 mt-3 small text-muted">
+                <span>Mniej</span>
+                <span class="activity-day"></span>
+                <span class="activity-day level-1"></span>
+                <span class="activity-day level-2"></span>
+                <span class="activity-day level-3"></span>
+                <span class="activity-day level-4"></span>
+                <span>Więcej</span>
+            </div>
+        </div>
+    </div>
+{% endblock %}
