@@ -52,6 +52,19 @@
             </button>
         </div>
     </div>
+
+    <div class="mb-3">
+        <h3>Filtry</h3>
+        {{ form_start(filterForm, {'attr': {'data-turbo': 'false'}}) }}
+        <div class="row g-2 align-items-end mb-3">
+            <div class="col-3">{{ form_row(filterForm.from) }}</div>
+            <div class="col-3">{{ form_row(filterForm.to) }}</div>
+            <div class="col-3"><button type="submit" class="btn btn-orange w-100 mb-3">Filtruj</button></div>
+            <div class="col-3"><a href="{{ path('app_category_show', {'id': category.id}) }}" class="btn btn-white w-100 mb-3">Wyczyść</a></div>
+        </div>
+        {{ form_end(filterForm) }}
+    </div>
+
     <h2>Obserwacje</h2>
 
     {{ form_start(form) }}
@@ -88,16 +101,6 @@
             {% endfor %}
     </div>
 </details>
-
-    <div class="mt-4">
-        <h3>Filtry</h3>
-        <div class="d-flex mb-3">
-            <button class="btn btn-white w-25 me-2" disabled>Od</button>
-            <button class="btn btn-white w-25 me-2" disabled>Do</button>
-            <button class="btn btn-white w-25 me-2" disabled>Filtruj</button>
-            <button class="btn btn-white w-25" disabled>Wyczyść</button>
-        </div>
-    </div>
 
     <button class="btn btn-white w-100 mt-3" disabled>Raport</button>
 {% endblock %}
