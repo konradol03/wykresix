@@ -3,6 +3,21 @@
 {% block title %}Moje zmienne{% endblock %}
 
 {% block content %}
+{% if chartsToUpdate is not empty %}
+    <dialog class="feature-dialog" data-controller="activity-notification" data-activity-notification-target="dialog" aria-labelledby="activity-notification-title">
+        <h2 id="activity-notification-title" class="h4">Zaktualizuj swoje zmienne</h2>
+        <p>Kończy się termin wpisu dla:</p>
+        <ul class="mb-4">
+            {% for chart in chartsToUpdate %}
+                <li>
+                    <a href="{{ path('app_category_show', {'id': chart.id}) }}">{{ chart.name }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+        <button type="button" class="btn btn-orange w-100" data-action="activity-notification#close">Zamknij</button>
+    </dialog>
+{% endif %}
+
 <div class="d-flex justify-content-between">
     <h1>Moje zmienne</h1>
     {% if categories is not empty %}

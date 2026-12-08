@@ -21,8 +21,12 @@
     {% endfor %}
 
     <div class="d-flex mb-3">
-        <button class="btn btn-white w-50 me-2" disabled>Aktualna seria</button>
-        <button class="btn btn-white w-50" disabled>Najdłuższa seria</button>
+        <div class="border rounded p-2 text-center w-50 me-2">
+            Aktualna seria: <strong>{{ currentStreak }} {{ currentStreak == 1 ? 'dzień' : 'dni' }}</strong>
+        </div>
+        <div class="border rounded p-2 text-center w-50">
+            Najdłuższa seria: <strong>{{ longestStreak }} {{ longestStreak == 1 ? 'dzień' : 'dni' }}</strong>
+        </div>
     </div>
     <button class="btn btn-white w-100 mb-3" disabled>Dodaj cel</button>
 
