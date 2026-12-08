@@ -16,6 +16,20 @@ class MeasurementRepository extends ServiceEntityRepository
         parent::__construct($registry, Measurement::class);
     }
 
+    public function findByDates($category, $from, $to): array
+    {
+        return $this->createQueryBuilder('m')
+            ->andWhere('m.category = :category')
+            ->andWhere('m.date >= :from')
+            ->andWhere('m.date <= :to')
+            ->setParameter('category', $category)
+            ->setParameter('from', $from)
+            ->setParameter('to', $to)
+            ->orderBy('m.date', 'DESC')
+            ->getQuery()
+            ->getResult()
+            ;
+    }
 //    /**
 //     * @return Measurement[] Returns an array of Measurement objects
 //     */
