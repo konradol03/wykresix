@@ -20,7 +20,9 @@ final class MeasurementController extends AbstractController
         if ($measurement->getCategory()->getUser() !== $this->getUser()) {
             return $this->redirectToRoute('app_category_index');
         }
-
+        if (!$this->isCsrfTokenValid('edit_measurement'.$measurement->getId(), $request->getPayload()->getString('_token'))) {
+            throw $this->createAccessDeniedException('Nieprawidłowy token CSRF');
+        }
         $data = $request->request->all('measurement');
         if (isset($data['date'], $data['value'])) {
             $date = new \DateTimeImmutable($data['date']);
