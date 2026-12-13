@@ -90,6 +90,7 @@
                     </div>
                     <div class="d-none flex-grow-1 d-flex me-2" data-measurement-edit-target="form">
                         <form method="post" action="{{ path('app_measurement_edit', {'id': measurement.id}) }}" class="d-flex w-100">
+                            <input type="hidden" name="_token" value="{{ csrf_token('edit_measurement' ~ measurement.id) }}">
                             <input type="date" name="measurement[date]" value="{{ measurement.date|date('Y-m-d') }}" class="form-control me-2" required>
                             <input type="number" name="measurement[value]" value="{{ measurement.value }}" class="form-control me-2" required>
                         </form>
