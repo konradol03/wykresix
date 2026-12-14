@@ -1,0 +1,25 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}
+    {{ isEdit ? 'Edycja celu' : 'Dodawanie celu' }}
+{% endblock %}
+
+{% block content %}
+    <h1>{{ isEdit ? 'Edycja celu' : 'Dodawanie celu' }}</h1>
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+    <div class="d-flex gap-2 mt-3">
+        <a href="{{ path('app_category_show', {'id': category.id}) }}" class="btn btn-white col">Anuluj</a>
+        {% if isEdit %}
+            <button type="submit" form="delete-goal-form" class="btn btn-white col">Usuń</button>
+        {% endif %}
+        <button type="submit" class="btn btn-orange col">Zatwierdź</button>
+    </div>
+
+    {{ form_end(form) }}
+    {% if isEdit %}
+        <form id="delete-goal-form" method="post" action="{{ path('app_goal_delete', {'id': category.id}) }}" onsubmit="return confirm('Czy na pewno chcesz usunąć cel?');">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete_goal' ~ category.id) }}">
+        </form>
+    {% endif %}
+{% endblock %}

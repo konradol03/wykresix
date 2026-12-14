@@ -135,6 +135,21 @@ final class CategoryController extends AbstractController
             $category->getFrequencyDays(),
         );
 
+        $goal = $category->getGoal();
+        $goalProgress = null;
+        if ($goal !== null) {
+            $latestMeasurement = $measurementRepository->findOneBy(['category' => $category], ['date' => 'DESC', 'id' => 'DESC']);
+            if ($latestMeasurement !== null) {
+                $start = $goal->getStartValue();
+                $target = $goal->getTargetValue();
+                $current = $latestMeasurement->getValue();
+                if ($start != $target) {
+                    $goalProgress = (($current - $start) / ($target - $start)) * 100;
+                    $goalProgress = max(0, min(100, $goalProgress));
+                }
+            }
+        }
+
         return $this->render('category/show.html.twig', [
             'category' => $category,
             'measurements' => $measurements,
@@ -143,6 +158,7 @@ final class CategoryController extends AbstractController
             'currentStreak' => $currentStreak,
             'longestStreak' => $longestStreak,
             'filterForm' => $filterForm,
+            'goalProgress' => $goalProgress,
         ]);
     }
 

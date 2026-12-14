@@ -132,15 +132,12 @@ class Category
         return $this->goal;
     }
 
-    public function setGoal(Goal $goal): static
+    public function setGoal(?Goal $goal): static
     {
-        // set the owning side of the relation if necessary
-        if ($goal->getCategory() !== $this) {
+        if ($goal !== null && $goal->getCategory() !== $this) {
             $goal->setCategory($this);
         }
-
         $this->goal = $goal;
-
         return $this;
     }
 }
