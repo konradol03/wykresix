@@ -173,3 +173,34 @@ footer {
     background-color: #b4480a;
     color: white;
 }
+.goal-progress {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+}
+
+.goal-progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    background-color: #ff8c2b;
+}
+
+.goal-progress-label {
+    position: relative;
+    z-index: 1;
+    color: #333333;
+    text-align: center;
+    padding: 4px;
+}
+
+.goal-completed {
+    background-color: #86d19b;
+}

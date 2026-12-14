@@ -28,7 +28,32 @@
             Najdłuższa seria: <strong>{{ longestStreak }} {{ longestStreak == 1 ? 'dzień' : 'dni' }}</strong>
         </div>
     </div>
-    <button class="btn btn-white w-100 mb-3" disabled>Dodaj cel</button>
+    {% if category.goal is null %}
+        <a href="{{ path('app_goal_form', {'id': category.id}) }}"
+           class="btn btn-white w-100 mb-3">
+            Dodaj cel
+        </a>
+    {% else %}
+        <div class="d-flex align-items-stretch gap-2 mb-3">
+            <div class="goal-progress flex-grow-1" role="progressbar" aria-label="Postęp celu" aria-valuemin="0" aria-valuemax="100"
+                {% if goalProgress is not null %}
+                aria-valuenow="{{ goalProgress }}"
+                {% endif %}>
+                <div class="goal-progress-fill {{ goalProgress is not null and goalProgress >= 100 ? 'goal-completed' : '' }}" style="width: {{ goalProgress ?? 0 }}%;"></div>
+                <span class="goal-progress-label">
+                {% if goalProgress is null %}
+                    Brak obserwacji
+                {% elseif goalProgress >= 100 %}
+                    Cel osiągnięty!
+                {% else %}
+                    Postęp celu: {{ goalProgress|round(1, 'floor') }}%
+                {% endif %}
+            </span>
+            </div>
+
+            <a href="{{ path('app_goal_form', {'id': category.id}) }}" class="btn btn-white text-nowrap">Edytuj cel</a>
+        </div>
+    {% endif %}
 
     <div class="mb-3" data-controller="chart" data-chart-data-value="{{ chartData|json_encode|e('html_attr') }}" data-chart-name-value="{{ category.name }}"
          data-chart-unit-value="{{ category.unit }}">
