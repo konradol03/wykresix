@@ -1,0 +1,101 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Ustawienia{% endblock %}
+
+{% block content %}
+    <div class="mx-auto" style="max-width: 720px;">
+        <h1 class="h2 mb-4">Ustawienia</h1>
+
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+        {% for message in app.flashes('error') %}
+            <div class="alert alert-danger">{{ message }}</div>
+        {% endfor %}
+
+        <section class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h5">Wygląd strony</h2>
+                <form method="post">
+                    <input type="hidden" name="action" value="appearance">
+                    <input type="hidden" name="_token" value="{{ csrf_token('settings_appearance') }}">
+                    <div class="mb-3">
+                        <label class="form-label" for="theme">Motyw</label>
+                        <select class="form-select" id="theme" name="theme" data-guest-theme>
+                            <option value="light" {% if settings and settings.theme == 'light' %}selected{% endif %}>Jasny</option>
+                            <option value="dark" {% if settings and settings.theme == 'dark' %}selected{% endif %}>Ciemny</option>
+                            <option value="high-contrast" {% if settings and settings.theme == 'high-contrast' %}selected{% endif %}>Wysoki kontrast</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="font-size">Rozmiar czcionki</label>
+                        <select class="form-select" id="font-size" name="font_size" data-guest-font>
+                            <option value="small" {% if settings and settings.fontSize == 'small' %}selected{% endif %}>Mały</option>
+                            <option value="medium" {% if not settings or settings.fontSize == 'medium' %}selected{% endif %}>Standardowy</option>
+                            <option value="large" {% if settings and settings.fontSize == 'large' %}selected{% endif %}>Duży</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-orange">Zapisz wygląd</button>
+                </form>
+            </div>
+        </section>
+
+        {% if app.user %}
+        <section class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h5">Zmiana loginu</h2>
+                <form method="post">
+                    <input type="hidden" name="action" value="login">
+                    <input type="hidden" name="_token" value="{{ csrf_token('settings_login') }}">
+                    <div class="mb-3">
+                        <label class="form-label" for="login">Login</label>
+                        <input class="form-control" type="text" id="login" name="login" value="{{ app.user.login }}" autocomplete="username" maxlength="180" required>
+                    </div>
+                    <button type="submit" class="btn btn-orange">Zmień login</button>
+                </form>
+            </div>
+        </section>
+        {% endif %}
+        {% if not app.user %}
+        <script>
+            (() => {
+                const theme = document.querySelector('[data-guest-theme]');
+                const font = document.querySelector('[data-guest-font]');
+                if (theme) theme.value = localStorage.getItem('wykresix-theme') || 'light';
+                if (font) font.value = localStorage.getItem('wykresix-font-size') || 'medium';
+
+                const form = document.querySelector('#theme').closest('form');
+                form.addEventListener('submit', () => {
+                    localStorage.setItem('wykresix-theme', theme.value);
+                    localStorage.setItem('wykresix-font-size', font.value);
+                });
+            })();
+        </script>
+        {% endif %}
+
+        {% if app.user %}
+        <section class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Zmiana hasła</h2>
+                <form method="post">
+                    <input type="hidden" name="action" value="password">
+                    <input type="hidden" name="_token" value="{{ csrf_token('settings_password') }}">
+                    <div class="mb-3">
+                        <label class="form-label" for="current-password">Obecne hasło</label>
+                        <input class="form-control" type="password" id="current-password" name="current_password" autocomplete="current-password" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="new-password">Nowe hasło</label>
+                        <input class="form-control" type="password" id="new-password" name="new_password" autocomplete="new-password" minlength="6" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="repeat-password">Powtórz nowe hasło</label>
+                        <input class="form-control" type="password" id="repeat-password" name="repeat_password" autocomplete="new-password" minlength="6" required>
+                    </div>
+                    <button type="submit" class="btn btn-orange">Zmień hasło</button>
+                </form>
+            </div>
+        </section>
+        {% endif %}
+    </div>
+{% endblock %}

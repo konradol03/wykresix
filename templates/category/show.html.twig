@@ -3,8 +3,8 @@
 {% block title %}{{ category.name }}{% endblock %}
 
 {% block content %}
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1>{{ category.name }}</h1>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h1 class="h2 text-break mb-0">{{ category.name }}</h1>
         <a href="{{ path('app_category_edit', {'id': category.id}) }}" class="btn btn-white">Edytuj</a>
     </div>
 
@@ -20,12 +20,16 @@
         <div class="alert alert-danger">{{ message }}</div>
     {% endfor %}
 
-    <div class="d-flex mb-3">
-        <div class="border rounded p-2 text-center w-50 me-2">
+    <div class="row g-2 mb-3">
+        <div class="col-12 col-sm-6">
+        <div class="border rounded p-2 text-center h-100">
             Aktualna seria: <strong>{{ currentStreak }} {{ currentStreak == 1 ? 'dzień' : 'dni' }}</strong>
         </div>
-        <div class="border rounded p-2 text-center w-50">
+        </div>
+        <div class="col-12 col-sm-6">
+        <div class="border rounded p-2 text-center h-100">
             Najdłuższa seria: <strong>{{ longestStreak }} {{ longestStreak == 1 ? 'dzień' : 'dni' }}</strong>
+        </div>
         </div>
     </div>
     <button class="btn btn-white w-100 mb-3" disabled>Dodaj cel</button>
@@ -59,10 +63,10 @@
     <h2>Obserwacje</h2>
 
     {{ form_start(form) }}
-    <div class="d-flex align-items-end mb-3">
-        <div class="flex-grow-1 me-2">{{ form_row(form.date, { errors: false }) }}</div>
-        <div class="flex-grow-1 me-2">{{ form_row(form.value, { errors: false }) }}</div>
-        <button type="submit" class="btn btn-orange mb-3">Zapisz</button>
+    <div class="row g-2 align-items-end mb-3">
+        <div class="col-12 col-sm-5">{{ form_row(form.date, { errors: false }) }}</div>
+        <div class="col-12 col-sm-5">{{ form_row(form.value, { errors: false }) }}</div>
+        <div class="col-12 col-sm-2 d-grid"><button type="submit" class="btn btn-orange mb-3">Zapisz</button></div>
     </div>
     {{ form_end(form) }}
 
@@ -95,11 +99,11 @@
 
     <div class="mt-4">
         <h3>Filtry</h3>
-        <div class="d-flex mb-3">
-            <button class="btn btn-white w-25 me-2" disabled>Od</button>
-            <button class="btn btn-white w-25 me-2" disabled>Do</button>
-            <button class="btn btn-white w-25 me-2" disabled>Filtruj</button>
-            <button class="btn btn-white w-25" disabled>Wyczyść</button>
+        <div class="row g-2 mb-3">
+            <div class="col-6 col-md-3 d-grid"><button class="btn btn-white" disabled>Od</button></div>
+            <div class="col-6 col-md-3 d-grid"><button class="btn btn-white" disabled>Do</button></div>
+            <div class="col-6 col-md-3 d-grid"><button class="btn btn-white" disabled>Filtruj</button></div>
+            <div class="col-6 col-md-3 d-grid"><button class="btn btn-white" disabled>Wyczyść</button></div>
         </div>
     </div>
 
