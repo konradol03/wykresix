@@ -32,6 +32,13 @@ final class ReportController extends AbstractController
                 $measurements = $measurementRepository->findByDates($category, $from, $to);
                 if (count($measurements) === 0) {
                     $this->addFlash('error', 'Brak obserwacji w wybranym okresie');
+                } else {
+                    $statistics = $this->getStatistics($measurements);
+
+                    $format = $form->get('format')->getData();
+                    if ($format === 'csv') {
+                        return $this->getCsv($category, $measurements, $statistics);
+                    }
                 }
             }
         }
@@ -64,6 +71,25 @@ final class ReportController extends AbstractController
             'avgDiff' => round($avgDiff, 2),
         ];
     }
+    private function getCsv(Category $category, array $measurements, array $statistics): Response
+    {
+        $csv = "\xEF\xBB\xBF";
 
+        $csv .= $category->getName(). ' (' . $category->getUnit() . ")\n\n";
+        $csv .= "Data;Wartość\n";
+
+        foreach ($measurements as $measurement) {
+            $csv .= $measurement->getDate()->format('d.m.Y') . ';' . $measurement->getValue() . "\n";
+        }
+        $csv .= "\nMinimum;" . $statistics['min'] . "\n";
+        $csv .= "Maksimum;" . $statistics['max'] . "\n";
+        $csv .= "Średnia dzienna różnica;" . $statistics['avgDiff'] . "\n";
+
+        $response = new Response($csv);
+        $response->headers->set('Content-Type', 'text/csv; charset=UTF-8');
+        $response->headers->set('Content-Disposition', 'attachment; filename="raport.csv"');
+
+        return $response;
+    }
 
 }

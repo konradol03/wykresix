@@ -5,7 +5,7 @@
     {% for message in app.flashes('error') %}
         <div class="alert alert-danger">{{ message }}</div>
     {% endfor %}
-    {{ form_start(form) }}
+    {{ form_start(form, {'attr': {'data-turbo': 'false'}}) }}
     {{ form_row(form.from) }}
     {{ form_row(form.to) }}
     {{ form_label(form.format) }}
