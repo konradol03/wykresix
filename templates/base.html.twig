@@ -20,7 +20,18 @@
         <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
         {% endif %}
     </head>
-    <body class="d-flex flex-column min-vh-100" data-controller="cookie-consent">
+    {% set userTheme = app.user and app.user.settings ? app.user.settings.theme : null %}
+    {% set userFontSize = app.user and app.user.settings ? app.user.settings.fontSize : null %}
+    <body class="d-flex flex-column min-vh-100{% if userTheme %} theme-{{ userTheme }}{% endif %}{% if userFontSize %} font-{{ userFontSize }}{% endif %}" data-controller="cookie-consent">
+    {% if not app.user %}
+        <script>
+            (() => {
+                const theme = localStorage.getItem('wykresix-theme') || 'light';
+                const fontSize = localStorage.getItem('wykresix-font-size') || 'medium';
+                document.body.classList.add(`theme-${theme}`, `font-${fontSize}`);
+            })();
+        </script>
+    {% endif %}
     {{ include('_header.html.twig') }}
     {% block body %}{% endblock %}
     {{ include('_footer.html.twig') }}

@@ -18,8 +18,8 @@
     </dialog>
 {% endif %}
 
-<div class="d-flex justify-content-between">
-    <h1>Moje zmienne</h1>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h1 class="h2 mb-2">Moje zmienne</h1>
     {% if categories is not empty %}
         <a href="{{ path('app_category_new') }}" class="btn btn-orange btn-add mb-3">Dodaj zmienną</a>
     {% endif %}
@@ -32,7 +32,7 @@
     {% else %}
         <div class="category-list row g-3">
             {% for category in categories %}
-                <div class="category-item col-6">
+                <div class="category-item col-12 col-sm-6 col-lg-4 col-xl-3">
                     <a href="{{ path('app_category_show', {'id': category.id}) }}" class="d-block text-decoration-none text-dark">
                         <div class="chart-preview" data-controller="chart" data-chart-preview-value="true" data-chart-data-value="{{ chartsData[category.id]|json_encode|e('html_attr') }}"
                              data-chart-name-value="{{ category.name }}"

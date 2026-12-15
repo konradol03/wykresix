@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\User;
+use App\Entity\UserSettings;
 use App\Form\RegistrationFormType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -31,7 +32,13 @@ class RegistrationController extends AbstractController
 
             // encode the plain password
             $user->setPassword($userPasswordHasher->hashPassword($user, $plainPassword));
+            $settings = (new UserSettings())
+                ->setUser($user)
+                ->setTheme('light')
+                ->setFontSize('medium');
+            $user->setSettings($settings);
 
+            $entityManager->persist($settings);
             $entityManager->persist($user);
             $entityManager->flush();
 
