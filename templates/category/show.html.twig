@@ -136,15 +136,5 @@
     </div>
 </details>
 
-    <div class="mt-4">
-        <h3>Filtry</h3>
-        <div class="row g-2 mb-3">
-            <div class="col-6 col-md-3 d-grid"><button class="btn btn-white" disabled>Od</button></div>
-            <div class="col-6 col-md-3 d-grid"><button class="btn btn-white" disabled>Do</button></div>
-            <div class="col-6 col-md-3 d-grid"><button class="btn btn-white" disabled>Filtruj</button></div>
-            <div class="col-6 col-md-3 d-grid"><button class="btn btn-white" disabled>Wyczyść</button></div>
-        </div>
-    </div>
-
-    <button class="btn btn-white w-100 mt-3" disabled>Raport</button>
+    <a href="{{ path('app_report', {'id': category.id}) }}" class="btn btn-white w-100 mt-3">Raport</a>
 {% endblock %}

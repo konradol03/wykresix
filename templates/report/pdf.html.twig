@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+<h1>{{ category.name }} ({{ category.unit }})</h1>
+<p>Okres: {{ from|date('d.m.Y') }} – {{ to|date('d.m.Y') }}</p>
+<br>
+<h3>Podsumowanie</h3>
+<hr>
+<p>Minimum: {{ statistics.min }}</p>
+<p>Maksimum: {{ statistics.max }}</p>
+<p>Średnia dzienna różnica: {{ statistics.avgDiff }}</p>
+<br>
+<img src="{{ image }}" width="100%">
+</body>
+</html>
