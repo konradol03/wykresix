@@ -132,5 +132,5 @@
     </div>
 </details>
 
-    <button class="btn btn-white w-100 mt-3" disabled>Raport</button>
+    <a href="{{ path('app_report', {'id': category.id}) }}" class="btn btn-white w-100 mt-3">Raport</a>
 {% endblock %}

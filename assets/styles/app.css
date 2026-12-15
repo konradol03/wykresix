@@ -33,6 +33,10 @@ header {
     border: 1px solid #ff8c2b;
 }
 
+.btn-check:checked + .btn-white {
+    background-color: #ff8c2b;
+}
+
 .btn-add {
     border-radius: 30px;
 }
