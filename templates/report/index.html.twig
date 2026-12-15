@@ -5,15 +5,22 @@
     {% for message in app.flashes('error') %}
         <div class="alert alert-danger">{{ message }}</div>
     {% endfor %}
-    {{ form_start(form, {'attr': {'data-turbo': 'false'}}) }}
-    {{ form_row(form.from) }}
-    {{ form_row(form.to) }}
+    {{ form_start(form, {'attr': {
+        'data-turbo': 'false',
+        'data-controller': 'report',
+        'data-report-data-value': chartData|json_encode,
+        'data-report-unit-value': category.unit,
+        'data-action': 'submit->report#makeImage'
+    }}) }}
+    {{ form_row(form.from, {attr: {'data-report-target': 'from'}}) }}
+    {{ form_row(form.to, {attr: {'data-report-target': 'to'}}) }}
     {{ form_label(form.format) }}
     <div class="d-flex gap-2">
         {% for choice in form.format %}
             {{ form_widget(choice, {attr: {class: 'btn-check'}, label_attr: {class: 'btn btn-white col'}}) }}
         {% endfor %}
     </div>
+    {{ form_widget(form.image, {attr: {'data-report-target': 'image'}}) }}
     <div class="d-flex gap-2 mt-3">
         <a href="{{ path('app_category_index') }}" class="btn btn-white col">Anuluj</a>
         <button type="submit" class="btn btn-orange col">Pobierz</button>

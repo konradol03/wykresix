@@ -9,6 +9,7 @@ use Symfony\Component\HttpFoundation\Request;
 use App\Entity\Category;
 use App\Form\ReportType;
 use App\Repository\MeasurementRepository;
+use Dompdf\Dompdf;
 
 final class ReportController extends AbstractController
 {
@@ -39,14 +40,29 @@ final class ReportController extends AbstractController
                     if ($format === 'csv') {
                         return $this->getCsv($category, $measurements, $statistics);
                     }
+                    if ($format === 'pdf') {
+                        $image = $form->get('image')->getData();
+                        return $this->getPdf($category, $statistics, $image, $from, $to);
+                    }
                 }
             }
+        }
+
+        $allMeasurements = $measurementRepository->findBy(['category' => $category], ['date' => 'ASC']);
+        $chartData = [];
+        foreach ($allMeasurements as $measurement) {
+            $chartData[] = [
+                'x' => $measurement->getDate()->format('Y-m-d'),
+                'y' => $measurement->getValue(),
+            ];
         }
 
         return $this->render('report/index.html.twig', [
             'category' => $category,
             'form' => $form,
+            'chartData' => $chartData,
         ]);
+
     }
 
     private function getStatistics(array $measurements): array
@@ -88,6 +104,27 @@ final class ReportController extends AbstractController
         $response = new Response($csv);
         $response->headers->set('Content-Type', 'text/csv; charset=UTF-8');
         $response->headers->set('Content-Disposition', 'attachment; filename="raport.csv"');
+
+        return $response;
+    }
+
+    private function getPdf(Category $category, array $statistics, string $image, $from, $to): Response
+    {
+        $html = $this->renderView('report/pdf.html.twig', [
+            'category' => $category,
+            'statistics' => $statistics,
+            'image' => $image,
+            'from' => $from,
+            'to' => $to,
+        ]);
+
+        $dompdf = new Dompdf(['defaultFont' => 'DejaVu Sans']);
+        $dompdf->loadHtml($html);
+        $dompdf->render();
+
+        $response = new Response($dompdf->output());
+        $response->headers->set('Content-Type', 'application/pdf');
+        $response->headers->set('Content-Disposition', 'attachment; filename="raport.pdf"');
 
         return $response;
     }
