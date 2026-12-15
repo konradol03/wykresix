@@ -2,6 +2,7 @@ body {
     background-color: #faf8f6;
     color: #333333;
     font-family: Arial, sans-serif;
+    overflow-x: hidden;
 }
 
 a {
@@ -49,6 +50,147 @@ header {
 
 footer {
     background-color: white;
+}
+
+.font-small {
+    font-size: 15px;
+}
+
+.font-medium {
+    font-size: 18px;
+}
+
+.font-large {
+    font-size: 24px;
+}
+
+.font-small h1,
+.font-small .h1,
+.font-small h2,
+.font-small .h2,
+.font-small h3,
+.font-small .h3 {
+    font-size: 1.25em;
+}
+
+.font-medium h1,
+.font-medium .h1,
+.font-medium h2,
+.font-medium .h2,
+.font-medium h3,
+.font-medium .h3 {
+    font-size: 1.35em;
+}
+
+.font-large h1,
+.font-large .h1,
+.font-large h2,
+.font-large .h2,
+.font-large h3,
+.font-large .h3 {
+    font-size: 1.5em;
+}
+
+.theme-dark {
+    background-color: #17191c;
+    color: #f3f4f6;
+}
+
+.theme-dark header,
+.theme-dark footer,
+.theme-dark .card,
+.theme-dark .feature-dialog,
+.theme-dark .form-control,
+.theme-dark .form-select {
+    background-color: #23262b;
+    color: #f3f4f6;
+}
+
+.theme-dark .border,
+.theme-dark header,
+.theme-dark footer,
+.theme-dark .form-control,
+.theme-dark .form-select {
+    border-color: #555b66 !important;
+}
+
+.theme-dark .text-dark,
+.theme-dark .text-muted {
+    color: #f3f4f6 !important;
+}
+
+.theme-dark .btn-white {
+    background-color: #23262b;
+    border-color: #555b66;
+    color: #f3f4f6;
+}
+
+.theme-dark .chart-preview,
+.theme-dark .chart-placeholder {
+    background-color: #343841;
+}
+
+.theme-dark .monthly-calendar-day.future,
+.theme-dark .activity-day.future {
+    background-color: #23262b;
+}
+
+.theme-high-contrast {
+    background-color: #000;
+    color: #fff;
+}
+
+.theme-high-contrast header,
+.theme-high-contrast footer,
+.theme-high-contrast .card,
+.theme-high-contrast .feature-dialog,
+.theme-high-contrast .form-control,
+.theme-high-contrast .form-select {
+    background-color: #000;
+    color: #fff;
+}
+
+.theme-high-contrast a {
+    color: #ffff00;
+}
+
+.theme-high-contrast .btn,
+.theme-high-contrast .border {
+    border: 2px solid #fff !important;
+}
+
+.theme-high-contrast .text-dark,
+.theme-high-contrast .text-muted,
+.theme-high-contrast .text-white {
+    color: #fff !important;
+}
+
+.theme-high-contrast .btn-orange {
+    background-color: #ffff00;
+    color: #000;
+}
+
+.theme-high-contrast .btn-white,
+.theme-high-contrast .form-control,
+.theme-high-contrast .form-select {
+    background-color: #000;
+    color: #fff;
+}
+
+.theme-high-contrast .chart-preview,
+.theme-high-contrast .chart-placeholder {
+    background-color: #111;
+}
+
+header > .container {
+    max-width: 960px;
+}
+
+.category-list,
+.chart-container,
+.chart-preview,
+.measurement-list {
+    min-width: 0;
 }
 
 .chart-placeholder {
@@ -177,6 +319,83 @@ footer {
     background-color: #b4480a;
     color: white;
 }
+
+@media (max-width: 575.98px) {
+    header > .container,
+    main.container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    header .row.g-2 > .col,
+    header .row.g-2 > [class*="col-"] {
+        min-width: 0;
+    }
+
+    header .btn {
+        white-space: normal;
+        line-height: 1.2;
+    }
+
+    .feature-dialog {
+        top: 50%;
+        max-height: calc(100dvh - 24px);
+        transform: translateY(-50%);
+        border-radius: 10px;
+        overflow-y: auto;
+    }
+
+    .chart-container {
+        height: 240px;
+    }
+
+    .category-list .category-item {
+        min-width: 0;
+    }
+
+    .measurement-row {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .measurement-row > [data-measurement-edit-target="display"],
+    .measurement-row > [data-measurement-edit-target="form"] {
+        flex-basis: 100%;
+        margin-right: 0 !important;
+    }
+
+    .measurement-row > .btn {
+        flex: 1 1 auto;
+        margin-right: 0 !important;
+    }
+
+    .calendar-navigation {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .calendar-navigation strong {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .calendar-navigation .btn {
+        width: 100%;
+        margin-top: 2px;
+    }
+
+    .monthly-calendar {
+        grid-template-columns: repeat(7, minmax(24px, 1fr));
+        gap: 3px;
+    }
+
+    .monthly-calendar-day {
+        min-height: 32px;
+    }
+
+    footer {
+        line-height: 1.6;
+    }
 .goal-progress {
     position: relative;
     overflow: hidden;
