@@ -32,7 +32,32 @@
         </div>
         </div>
     </div>
-    <button class="btn btn-white w-100 mb-3" disabled>Dodaj cel</button>
+    {% if category.goal is null %}
+        <a href="{{ path('app_goal_form', {'id': category.id}) }}"
+           class="btn btn-white w-100 mb-3">
+            Dodaj cel
+        </a>
+    {% else %}
+        <div class="d-flex align-items-stretch gap-2 mb-3">
+            <div class="goal-progress flex-grow-1" role="progressbar" aria-label="Postęp celu" aria-valuemin="0" aria-valuemax="100"
+                {% if goalProgress is not null %}
+                aria-valuenow="{{ goalProgress }}"
+                {% endif %}>
+                <div class="goal-progress-fill {{ goalProgress is not null and goalProgress >= 100 ? 'goal-completed' : '' }}" style="width: {{ goalProgress ?? 0 }}%;"></div>
+                <span class="goal-progress-label">
+                {% if goalProgress is null %}
+                    Brak obserwacji
+                {% elseif goalProgress >= 100 %}
+                    Cel osiągnięty!
+                {% else %}
+                    Postęp celu: {{ goalProgress|round(1, 'floor') }}%
+                {% endif %}
+            </span>
+            </div>
+
+            <a href="{{ path('app_goal_form', {'id': category.id}) }}" class="btn btn-white text-nowrap">Edytuj cel</a>
+        </div>
+    {% endif %}
 
     <div class="mb-3" data-controller="chart" data-chart-data-value="{{ chartData|json_encode|e('html_attr') }}" data-chart-name-value="{{ category.name }}"
          data-chart-unit-value="{{ category.unit }}">
@@ -60,6 +85,19 @@
             </button>
         </div>
     </div>
+
+    <div class="mb-3">
+        <h3>Filtry</h3>
+        {{ form_start(filterForm, {'attr': {'data-turbo': 'false'}}) }}
+        <div class="row g-2 align-items-end mb-3">
+            <div class="col-3">{{ form_row(filterForm.from) }}</div>
+            <div class="col-3">{{ form_row(filterForm.to) }}</div>
+            <div class="col-3"><button type="submit" class="btn btn-orange w-100 mb-3">Filtruj</button></div>
+            <div class="col-3"><a href="{{ path('app_category_show', {'id': category.id}) }}" class="btn btn-white w-100 mb-3">Wyczyść</a></div>
+        </div>
+        {{ form_end(filterForm) }}
+    </div>
+
     <h2>Obserwacje</h2>
 
     {{ form_start(form) }}
@@ -81,6 +119,7 @@
                     </div>
                     <div class="d-none flex-grow-1 d-flex me-2" data-measurement-edit-target="form">
                         <form method="post" action="{{ path('app_measurement_edit', {'id': measurement.id}) }}" class="d-flex w-100">
+                            <input type="hidden" name="_token" value="{{ csrf_token('edit_measurement' ~ measurement.id) }}">
                             <input type="date" name="measurement[date]" value="{{ measurement.date|date('Y-m-d') }}" class="form-control me-2" required>
                             <input type="number" name="measurement[value]" value="{{ measurement.value }}" class="form-control me-2" required>
                         </form>
