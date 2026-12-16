@@ -396,6 +396,8 @@ header > .container {
     footer {
         line-height: 1.6;
     }
+}
+
 .goal-progress {
     position: relative;
     overflow: hidden;
